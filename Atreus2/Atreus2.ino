@@ -106,11 +106,11 @@ enum {
   _QWERTY,
   _LOWER,
   _RAISE,
-  _MOUSE,
+  // _MOUSE,
   _FUNCTION,
   _PUNCNUMB,
-  _NUMPAD,
-  _EMPTY
+  // _NUMPAD,
+  // _EMPTY
 };
 
 #define Key_MyHyper LCTRL(LALT(LSHIFT(Key_LeftGui)))
@@ -126,12 +126,12 @@ KEYMAPS(
    Key_Q,              Key_W,         Key_E,            Key_R,         Key_T,
    Key_A,              Key_S,         Key_D,            Key_F,         Key_G,
    Key_Z,              Key_X,         Key_C,            Key_V,         Key_B,         Key_Tab,
-   OSL(_NUMPAD),        OSL(_MOUSE),  OSM(LeftGui),      Key_Esc,       Key_BSpc,      OSM(LeftAlt),
-
+   ___,        ___,  ___,      Key_Esc,       Key_BSpc,      OSL(_LOWER),
+   
                        Key_Y,         Key_U,            Key_I,         Key_O,         Key_P,
                        Key_H,         Key_J,            Key_K,         Key_L,         Key_Semicolon,
    Key_Enter,          Key_N,         Key_M,            Key_Comma,     Key_Period,    Key_Slash,
-   OSM(LeftShift),     Key_Space,     OSM(LeftControl),     Key_Minus,     Key_Quote,     OSL(_FUNCTION)
+   OSL(_RAISE),     Key_Space,     OSL(_PUNCNUMB),     Key_Minus,     Key_Quote,     OSL(_FUNCTION)
   ),
 
   [_LOWER] = KEYMAP_STACKED
@@ -145,8 +145,8 @@ KEYMAPS(
    // right
    Key_Minus,      Key_LeftCurlyBracket,    Key_RightCurlyBracket,   Key_LeftBracket,  Key_RightBracket,
                     Key_LeftArrow,  Key_DownArrow,           Key_UpArrow,             Key_RightArrow,   Key_Backslash,
-   ___,             Key_Plus,       Key_Tilde,               Key_RightParen,          Key_Backtick,     Key_Equals,
-   ___,             ___,      ___,                     ___,                     Key_Tilde,              ___
+   Key_mouseScrollDn,             Key_Plus,       Key_Tilde,               Key_RightParen,          Key_Backtick,     Key_Equals, // 
+   Key_mouseScrollUp,             ___,      ___,                     ___,                     Key_Tilde,              ___
    ),
 
   [_RAISE] = KEYMAP_STACKED
@@ -164,18 +164,18 @@ KEYMAPS(
    ___,             ___,         ___,                ___,                ___,              ___
    ),
 
-  [_MOUSE] = KEYMAP_STACKED
-  (
-   XXX,     Key_mouseScrollDn,            XXX,               XXX,               Key_mouseWarpEnd,
-   XXX,     Key_mouseScrollUp,            XXX,               Key_mouseWarpNW,   Key_mouseWarpNE,
-   XXX,     XXX,            XXX,               Key_mouseWarpSW,   Key_mouseWarpSE,  XXX,
-   ___,     ___,            ___,               ___,               ___,              ___,
+  // [_MOUSE] = KEYMAP_STACKED
+  // (
+  //  XXX,     Key_mouseScrollDn,            XXX,               XXX,               Key_mouseWarpEnd,
+  //  XXX,     Key_mouseScrollUp,            XXX,               Key_mouseWarpNW,   Key_mouseWarpNE,
+  //  XXX,     XXX,            XXX,               Key_mouseWarpSW,   Key_mouseWarpSE,  XXX,
+  //  ___,     ___,            ___,               ___,               ___,              ___,
 
-   XXX,            Key_mouseBtnL,     Key_mouseBtnM,     Key_mouseBtnR,     XXX,
-   Key_mouseL,     Key_mouseDn,       Key_mouseUp,       Key_mouseR,        XXX,
-   XXX,            XXX,               XXX,               XXX,               XXX,    XXX,
-   ___,            ___,               ___,               ___,               ___,    ___
-   ),
+  //  XXX,            Key_mouseBtnL,     Key_mouseBtnM,     Key_mouseBtnR,     XXX,
+  //  Key_mouseL,     Key_mouseDn,       Key_mouseUp,       Key_mouseR,        XXX,
+  //  XXX,            XXX,               XXX,               XXX,               XXX,    XXX,
+  //  ___,            ___,               ___,               ___,               ___,    ___
+  //  ),
 
   [_FUNCTION] = KEYMAP_STACKED
   (
@@ -200,42 +200,43 @@ KEYMAPS(
    XXX,                XXX,             Key_Plus,             LSHIFT(Key_Quote),     Key_Quote,        Key_Backtick,
    Key_Equals,         XXX,             XXX,                  XXX,                   ___,              XXX,
 
-   // right
+  
+ // right
                      Key_6,             Key_7,                Key_8,                Key_9,               Key_0,
                      Key_Caret,         Key_And,              Key_Star,             Key_LeftParen,       Key_RightParen,
    XXX,              Key_Minus,         Key_Underscore,       Key_Plus,             Key_Backtick,        Key_Backslash,
    XXX,              ___,               XXX,                  XXX,                  XXX,                 LSHIFT(Key_Backslash)
-   ),
+   )
 
-  [_NUMPAD] = KEYMAP_STACKED
-  (
-   // Left
-   ___,              ___,           ___,                ___,                 ___,
-   ___,              ___,           ___,                ___,                 ___,
-   ___,              ___,           ___,                ___,                 ___,              ___,
-   ___,              ___,           ___,                ___,                 ___,              ___,
+  // [_NUMPAD] = KEYMAP_STACKED
+  // (
+  //  // Left
+  //  ___,              ___,           ___,                ___,                 ___,
+  //  ___,              ___,           ___,                ___,                 ___,
+  //  ___,              ___,           ___,                ___,                 ___,              ___,
+  //  ___,              ___,           ___,                ___,                 ___,              ___,
 
-   // right
-   /*            */  ___,           Key_7,                Key_8,                Key_9,               Key_0,
-   /*            */  ___,           Key_4,                Key_5,                Key_6,               Key_Colon,
-   ___,              ___,           Key_1,                Key_2,                Key_3,               ___,
-   ___,              ___,           ___,                  ___,                  Key_0,               ___
-   ),
+  //  // right
+  //  /*            */  ___,           Key_7,                Key_8,                Key_9,               Key_0,
+  //  /*            */  ___,           Key_4,                Key_5,                Key_6,               Key_Colon,
+  //  ___,              ___,           Key_1,                Key_2,                Key_3,               ___,
+  //  ___,              ___,           ___,                  ___,                  Key_0,               ___
+  //  ),
 
-  [_EMPTY] = KEYMAP_STACKED
-  (
-  // Left
-    ___,              ___,           ___,                ___,                 ___,
-    ___,              ___,           ___,                ___,                 ___,
-    ___,              ___,           ___,                ___,                 ___,              ___,
-    ___,              ___,           ___,                ___,                 ___,              ___,
+  // [_EMPTY] = KEYMAP_STACKED
+  // (
+  // // Left
+  //   ___,              ___,           ___,                ___,                 ___,
+  //   ___,              ___,           ___,                ___,                 ___,
+  //   ___,              ___,           ___,                ___,                 ___,              ___,
+  //   ___,              ___,           ___,                ___,                 ___,              ___,
 
-  // Right
-    /*            */  ___,           ___,                ___,                ___,               ___,
-    /*            */  ___,           ___,                ___,                ___,               ___,
-    ___,              ___,           ___,                ___,                ___,               ___,
-    ___,              ___,           ___,                ___,                ___,               ___
-  )
+  // // Right
+  //   /*            */  ___,           ___,                ___,                ___,               ___,
+  //   /*            */  ___,           ___,                ___,                ___,               ___,
+  //   ___,              ___,           ___,                ___,                ___,               ___,
+  //   ___,              ___,           ___,                ___,                ___,               ___
+  // )
 )
 /* *INDENT-ON* */
 
@@ -296,22 +297,20 @@ void setup() {
   QUKEYS(
     kaleidoscope::plugin::Qukey(0, KeyAddr(0, 3), Key_Meh),      // R/ Meh 
     kaleidoscope::plugin::Qukey(0, KeyAddr(0, 8), Key_Meh),      // U / Meh
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 0), Key_MyHyper),      // A / Hyper
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 1), ShiftToLayer(_PUNCNUMB)),      // S / Punctuation
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 10), ShiftToLayer(_PUNCNUMB)),      // L / Punctuation
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 11), Key_MyHyper),      // ; / Hyper
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 2), ShiftToLayer(_LOWER)),      // S / Punctuation
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 3), Key_LeftGui),      // F / Command
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 4), Key_LeftAlt),      // G / Option
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 7), Key_LeftAlt),      // H / Option
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 8), Key_LeftGui),      // J / Command
-    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 9), ShiftToLayer(_RAISE)),      // K / Media + Misc
-    kaleidoscope::plugin::Qukey(0, KeyAddr(2, 2), ShiftToLayer(_NUMPAD)),      // C / Numpad
     kaleidoscope::plugin::Qukey(0, KeyAddr(2, 3), Key_Magic),      // V / Magic
-    kaleidoscope::plugin::Qukey(0, KeyAddr(2, 4), Key_CommandShift),      // B / CommandShift
-    kaleidoscope::plugin::Qukey(0, KeyAddr(2, 7), Key_CommandShift),      // N / CommandShift
     kaleidoscope::plugin::Qukey(0, KeyAddr(2, 8), Key_Magic),      // M / Magic
-    kaleidoscope::plugin::Qukey(0, KeyAddr(3, 3), Key_LeftControl),  // Esc / Control
+
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 0), Key_LeftAlt),      // A / Option
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 1), Key_LeftControl),      // S / Control
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 2), Key_LeftShift),      // D / Shift
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 3), Key_LeftGui),      // F / Command
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 4), Key_MyHyper),      // G / Hyper 
+
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 7), Key_MyHyper),      // H / Hyper 
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 8), Key_LeftGui),      // J / Command
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 9), Key_RightShift),      // K / Shift
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 10), Key_RightControl),      // L / Control
+    kaleidoscope::plugin::Qukey(0, KeyAddr(1, 11), Key_LeftAlt),      // ; / Option
          )
 }
 
